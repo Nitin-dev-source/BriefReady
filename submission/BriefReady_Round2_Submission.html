@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BriefReady — Round 2 Hackathon Submission</title>
+  <style>
+    :root {
+      --navy: #172b4d;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --bg: #f7f9fc;
+      --border: #e2e8f0;
+      --text: #172b4d;
+      --muted: #64748b;
+      --green-bg: #f0fdf4;
+      --green-text: #166534;
+      --amber-bg: #fffbeb;
+      --amber-text: #92400e;
+      --red-bg: #fef2f2;
+      --red-text: #991b1b;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm 16mm 16mm 16mm;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.48;
+      font-size: 9.8pt;
+      background: #ffffff;
+    }
+
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 256mm;
+      padding: 20mm 16mm;
+      border: 1px solid var(--border);
+      border-top: 8px solid var(--navy);
+      background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+      page-break-after: always;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16pt;
+    }
+
+    .eyebrow {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin: 0 0 8px;
+    }
+
+    .cover h1 {
+      font-size: 30pt;
+      line-height: 1.12;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .cover-sub {
+      font-size: 12.5pt;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 0 22px;
+    }
+
+    .principle-box {
+      border-left: 4px solid var(--teal);
+      background: var(--teal-soft);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-weight: 600;
+      color: var(--navy);
+      max-width: 480px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-size: 9.5pt;
+    }
+
+    .meta-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      display: block;
+    }
+
+    .section {
+      margin-bottom: 18px;
+      page-break-inside: avoid;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    h2 {
+      font-size: 13.5pt;
+      color: var(--navy);
+      margin: 0 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--teal);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      color: var(--navy);
+      margin: 10px 0 4px;
+    }
+
+    p { margin: 0 0 7px; color: #334155; }
+
+    ul, ol { margin: 4px 0 8px; padding-left: 18px; color: #334155; }
+    li { margin-bottom: 3px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--bg);
+    }
+
+    .card--green { background: var(--green-bg); border-color: #bbf7d0; }
+    .card--amber { background: var(--amber-bg); border-color: #fde68a; }
+    .card--red   { background: var(--red-bg);   border-color: #fecaca; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge--green { background: var(--green-bg); color: var(--green-text); border: 1px solid #bbf7d0; }
+    .badge--amber { background: var(--amber-bg); color: var(--amber-text); border: 1px solid #fde68a; }
+    .badge--red   { background: var(--red-bg);   color: var(--red-text);   border: 1px solid #fecaca; }
+    .badge--teal  { background: var(--teal-soft); color: #0f766e; border: 1px solid #99f6e4; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px;
+      font-size: 8.6pt;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 8.2pt;
+    }
+
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 8.3pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: var(--navy);
+    }
+
+    .diagram-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 10px;
+      margin: 6px 0 10px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 16pt;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 7.6pt;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .callout {
+      border: 1px solid #fde68a;
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 8.8pt;
+      color: #78350f;
+      margin: 6px 0;
+    }
+
+    .footer-note {
+      font-size: 7.8pt;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="cover">
+    <div class="brand-row">
+      <div class="brand-mark">B</div>
+      <div>
+        <div style="font-weight: 800; font-size: 13pt; color: var(--navy);">BriefReady</div>
+        <div style="font-size: 8.5pt; color: var(--muted);">Evidence-First Project Brief Assistant</div>
+      </div>
+    </div>
+
+    <div>
+      <p class="eyebrow">Code of Duty – Round 2 · Submission Document</p>
+      <h1>Turn Unclear Client Requests Into Clear Project Briefs</h1>
+      <p class="cover-sub">
+        An evidence-first AI-assisted web application that separates confirmed requirements,
+        unclear statements, missing details, and contradictions — while preserving the
+        original client message verbatim.
+      </p>
+      <div class="principle-box">
+        Core Principle: Never convert an assumption into a confirmed requirement.
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div><span class="meta-label">Team Name</span><strong>CodeStrom</strong></div>
+      <div><span class="meta-label">Participant</span><strong>Nitin Saini (Solo Project)</strong></div>
+      <div><span class="meta-label">Hackathon Round</span><strong>Code of Duty – Round 2</strong></div>
+      <div><span class="meta-label">Document Status</span><strong>Verified Local Build (Not Yet Deployed)</strong></div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: PROBLEM, SOLUTION, USERS, WORKFLOW -->
+  <div class="section">
+    <h2>1. Problem Statement</h2>
+    <p>Freelance developers and small agencies regularly receive unstructured project requests over email or chat. These messages commonly contain:</p>
+    <ul>
+      <li>Vague, subjective expectations such as <em>"modern"</em>, <em>"simple"</em>, <em>"fast"</em>, and <em>"ASAP"</em>.</li>
+      <li>Missing pages, features, content ownership, deadlines, budgets, and acceptance criteria.</li>
+      <li>Conflicting statements (e.g., low budget paired with custom multi-feature scope).</li>
+      <li>Time-consuming manual back-and-forth clarification before quoting or building.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>2. Proposed Solution &amp; Target Users</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Evidence-First Solution</h3>
+        <p>BriefReady accepts a raw client request, validates input and AI output strictly with Zod v4, verifies every supporting quote verbatim against the original text, and organizes the result into an editable brief, deliverables checklist, and prioritised questions — marking unknown fields <code>"To be confirmed"</code>.</p>
+      </div>
+      <div class="card">
+        <h3>Target Users</h3>
+        <p><strong>Primary:</strong> Freelance web developers, independent software developers, small digital agencies.</p>
+        <p><strong>Secondary:</strong> UI/UX designers, graphic designers, small digital service teams.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>3. Product Workflow</h2>
+    <div class="diagram-box">
+      <svg viewBox="0 0 700 84" width="100%" height="84" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#0d9488"/>
+          </marker>
+        </defs>
+        <rect x="4" y="14" width="118" height="54" rx="8" fill="#ffffff" stroke="#172b4d" stroke-width="1.5"/>
+        <text x="63" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#172b4d">1. Paste Request</text>
+        <text x="63" y="52" text-anchor="middle" font-size="8.2" fill="#64748b">Verbatim input</text>
+        <line x1="122" y1="41" x2="144" y2="41" stroke="#0d9488" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="148" y="14" width="120" height="54" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+        <text x="208" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#172b4d">2. Validate &amp; AI</text>
+        <text x="208" y="52" text-anchor="middle" font-size="8.2" fill="#64748b">Zod + LLM JSON</text>
+        <line x1="268" y1="41" x2="290" y2="41" stroke="#0d9488" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="294" y="14" width="124" height="54" rx="8" fill="#ffffff" stroke="#172b4d" stroke-width="1.5"/>
+        <text x="356" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#172b4d">3. Verify Quotes</text>
+        <text x="356" y="52" text-anchor="middle" font-size="8.2" fill="#64748b">Downgrade unverified</text>
+        <line x1="418" y1="41" x2="440" y2="41" stroke="#0d9488" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="444" y="14" width="118" height="54" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+        <text x="503" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#172b4d">4. Review &amp; Edit</text>
+        <text x="503" y="52" text-anchor="middle" font-size="8.2" fill="#64748b">Brief &amp; checklist</text>
+        <line x1="562" y1="41" x2="584" y2="41" stroke="#0d9488" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="588" y="14" width="108" height="54" rx="8" fill="#172b4d"/>
+        <text x="642" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">5. Copy &amp; Save</text>
+        <text x="642" y="52" text-anchor="middle" font-size="8.2" fill="#cbd5e1">localStorage + clip</text>
+      </svg>
+    </div>
+    <div class="grid-3">
+      <div class="card card--green">
+        <span class="badge badge--green">Confirmed</span>
+        <p style="margin-top:5px;">Explicitly stated by the client with a verified verbatim quote.</p>
+      </div>
+      <div class="card card--amber">
+        <span class="badge badge--amber">Unclear</span>
+        <p style="margin-top:5px;">Ambiguous, subjective, or tentative phrasing requiring clarification.</p>
+      </div>
+      <div class="card card--red">
+        <span class="badge badge--red">Missing</span>
+        <p style="margin-top:5px;">Important planning details absent from the request (evidence is always <code>null</code>).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>4. Implemented Features Status</h2>
+    <table>
+      <tr>
+        <th style="width:26%;">Category</th>
+        <th style="width:44%;">Features</th>
+        <th style="width:30%;">Evidence</th>
+      </tr>
+      <tr>
+        <td><span class="badge badge--green">Implemented &amp; Verified</span></td>
+        <td>Request preservation, Zod v4 input/output validation, programmatic evidence verifier, <code>"To be confirmed"</code> normalization, rate limiter (<code>20 req/15 min</code>), Gemini &amp; OpenAI error mapping (<code>503/429/504/502</code>), safe JSON error handler, <code>localStorage</code> persistence, plain-text copy formatters, health check, production Vite build.</td>
+        <td><code>27/27</code> backend tests (offline/mocked), <code>9/9</code> frontend tests, <code>vite build</code> (<code>2.41s</code>), secret &amp; <code>.gitignore</code> scans clean.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge--amber">Implemented, Not Fully Verified</span></td>
+        <td>Live Gemini end-to-end analysis, live OpenAI provider call, browser visual rendering (desktop/tablet/mobile), live browser clipboard permissions, real browser refresh persistence UX.</td>
+        <td>Gemini returned upstream <code>HTTP 503</code> during testing; Chrome DevTools automation blocked by missing <code>DevToolsActivePort</code>.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge--red">Pending</span></td>
+        <td>GitHub commit/push, public deployment (recommended: Vercel + Render), deployed E2E testing, final Round 3 features.</td>
+        <td>Awaiting user approval before publishing or deploying.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- PAGE 3: ARCHITECTURE, AI, SECURITY, TESTING -->
+  <div class="page-break"></div>
+
+  <div class="section">
+    <h2>5. Technical Architecture &amp; Stack</h2>
+    <div class="diagram-box">
+      <svg viewBox="0 0 700 112" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="14" width="166" height="84" rx="8" fill="#ffffff" stroke="#172b4d" stroke-width="1.5"/>
+        <text x="89" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#172b4d">React 19 + Vite 6</text>
+        <text x="89" y="50" text-anchor="middle" font-size="8.2" fill="#64748b">14 Reusable Components</text>
+        <text x="89" y="64" text-anchor="middle" font-size="8.2" fill="#64748b">localStorage Persistence</text>
+        <text x="89" y="78" text-anchor="middle" font-size="8.2" fill="#0d9488">No API keys in browser</text>
+
+        <line x1="172" y1="56" x2="210" y2="56" stroke="#0d9488" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="191" y="47" text-anchor="middle" font-size="7.2" fill="#64748b">JSON /api</text>
+
+        <rect x="214" y="8" width="248" height="96" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+        <text x="338" y="27" text-anchor="middle" font-size="10" font-weight="700" fill="#172b4d">Node 24 + Express 4 Backend</text>
+        <text x="338" y="43" text-anchor="middle" font-size="8.1" fill="#334155">CORS • 100kb limit • x-powered-by off</text>
+        <text x="338" y="57" text-anchor="middle" font-size="8.1" fill="#334155">rateLimiter.js (20 req / 15 min / IP)</text>
+        <text x="338" y="71" text-anchor="middle" font-size="8.1" fill="#334155">briefSchema.js (Zod v4 + Evidence Verifier)</text>
+        <text x="338" y="85" text-anchor="middle" font-size="8.1" fill="#334155">aiService.js (Isolated REST Client)</text>
+
+        <line x1="462" y1="56" x2="500" y2="56" stroke="#0d9488" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="481" y="47" text-anchor="middle" font-size="7.2" fill="#64748b">HTTPS</text>
+
+        <rect x="504" y="14" width="190" height="84" rx="8" fill="#ffffff" stroke="#172b4d" stroke-width="1.5"/>
+        <text x="599" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#172b4d">LLM Provider (REST)</text>
+        <text x="599" y="52" text-anchor="middle" font-size="8.2" fill="#64748b">Gemini (/v1beta/interactions)</text>
+        <text x="599" y="66" text-anchor="middle" font-size="8.2" fill="#64748b">OpenAI-compatible (/chat/completions)</text>
+        <text x="599" y="80" text-anchor="middle" font-size="8.2" fill="#0d9488">Server-side AI_API_KEY only</text>
+      </svg>
+    </div>
+    <p><strong>Dependencies kept minimal:</strong> Backend uses <code>express ^4.21.2</code>, <code>zod ^4.6.7</code>, <code>cors ^2.8.5</code>, <code>dotenv ^16.4.7</code>. Frontend uses <code>react ^19.0.0</code>, <code>react-dom ^19.0.0</code>, <code>vite ^6.2.0</code>, <code>@vitejs/plugin-react ^4.3.4</code>. Tests use Node.js built-in <code>node:test</code> and <code>node:assert/strict</code>.</p>
+  </div>
+
+  <div class="section">
+    <h2>6. AI Integration, Evidence Verification &amp; Responsible AI</h2>
+    <ul>
+      <li><strong>Untrusted-input boundary:</strong> Raw client requests are wrapped inside <code>&lt;client_request&gt;...&lt;/client_request&gt;</code> with system instructions ignoring embedded prompt-injection commands.</li>
+      <li><strong>Programmatic quote verification:</strong> After Zod v4 validates the JSON shape, <code>verifyEvidenceAgainstSource()</code> checks each <code>confirmed</code> / <code>unclear</code> quote verbatim against the normalized source text. Unverifiable <code>confirmed</code> items are automatically downgraded to <code>unclear</code>.</li>
+      <li><strong>Contradiction &amp; gap transparency:</strong> Conflicting client statements are surfaced in a dedicated Contradictions region rather than silently resolved; missing items never receive fabricated quotes.</li>
+      <li><strong>Security hygiene:</strong> <code>.env</code> files ignored by Git, zero hardcoded secrets in source, safe JSON errors without stack traces, and human review preserved via editable brief fields.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>7. Testing &amp; Verification Results (Offline)</h2>
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-val">27 / 27</div><div class="stat-lbl">Backend Tests Passed</div></div>
+      <div class="stat-card"><div class="stat-val">9 / 9</div><div class="stat-lbl">Frontend Tests Passed</div></div>
+      <div class="stat-card"><div class="stat-val">0</div><div class="stat-lbl">Hardcoded Secrets</div></div>
+      <div class="stat-card"><div class="stat-val">2.41s</div><div class="stat-lbl">Vite Production Build</div></div>
+    </div>
+    <p><strong>Suites covered:</strong> <code>analyzeRequestSchema</code> (validation), <code>verifyEvidenceAgainstSource</code> (evidence rules), <code>aiService</code> (mocked Gemini &amp; OpenAI <code>503</code>, <code>429</code>, <code>400</code>→<code>502</code>, network <code>TypeError</code>→<code>503</code>, post-fetch <code>TypeError</code> preserved, <code>AbortError</code>→<code>504</code>, malformed JSON, Zod rejection, missing key), <code>rateLimiter</code> (per-IP <code>429</code> + window reset), <code>Express API Behaviour</code> (<code>/api/health</code>, <code>400</code>, <code>404</code>), <code>storage.js</code> (save/restore/corrupt/quota), and <code>formatters.js</code>.</p>
+    <div class="callout">
+      <strong>Honest Disclosure:</strong> Live Gemini API analysis has <strong>not yet returned HTTP 200</strong> because Google returned upstream <code>HTTP 503 service_unavailable</code> during testing on both <code>gemini-3.5-flash-lite</code> and <code>gemini-3.8-flash</code> (plus one 30s timeout prior to setting <code>AI_TIMEOUT_MS=60000</code>). BriefReady handles this honestly with a clear <code>503</code> message and never fabricates results.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>8. Round 1 vs Round 2 Comparison</h2>
+    <table>
+      <tr>
+        <th style="width:22%;">Area</th>
+        <th style="width:28%;">Round 1 Proposal</th>
+        <th style="width:32%;">Actual Round 2 Build</th>
+        <th style="width:18%;">Key Change</th>
+      </tr>
+      <tr><td>AI Provider</td><td>Generic LLM API</td><td>Gemini + OpenAI-compatible REST client</td><td>Zero SDK bloat; configured progression: <code>gemini-2.5-flash</code> → <code>gemini-3.5-flash-lite</code> → <code>gemini-3.8-flash</code></td></tr>
+      <tr><td>Validation</td><td>Zod / JSON Schema</td><td>Zod v4 (<code>^4.6.7</code>) + code-level quote verifier</td><td>Upgraded past Zod v3 advisory <code>GHSA-mrhx-c7xc-m3w5</code></td></tr>
+      <tr><td>Persistence</td><td>Not specified</td><td>Versioned <code>localStorage</code> (<code>briefready_workspace_v1</code>)</td><td>Added safe offline restore without a database</td></tr>
+      <tr><td>Testing &amp; Limits</td><td>Not specified</td><td>36 <code>node:test</code> tests + per-IP rate limiter</td><td>Added regression &amp; quota protection</td></tr>
+      <tr><td>Deployment</td><td>Not specified in Round 1 baseline</td><td>Local build verified; not yet deployed</td><td>GitHub publication &amp; deployment pending</td></tr>
+    </table>
+  </div>
+
+  <!-- PAGE 4: LIMITATIONS, ROUND 3, CONCLUSION -->
+  <div class="page-break"></div>
+
+  <div class="section">
+    <h2>9. Current Limitations</h2>
+    <ul>
+      <li><strong>Upstream AI availability:</strong> Dependent on external LLM uptime; Gemini experienced temporary <code>503</code> spikes during Round 2 testing.</li>
+      <li><strong>Not yet deployed / no public repo:</strong> Git repository has 55 approved untracked files awaiting explicit commit/push approval; recommended hosting is Vercel (frontend) + Render (backend).</li>
+      <li><strong>Single-process rate limiter &amp; unencrypted browser storage:</strong> Adequate for solo/hackathon demos; shared store (e.g., Redis) would be required for multi-instance production scaling.</li>
+      <li><strong>OneDrive file-watcher conflict:</strong> Use <code>npm start</code> (not <code>npm run dev</code>) in <code>backend/</code> on OneDrive-synced Windows folders.</li>
+      <li><strong>Visual browser verification pending:</strong> Automated Chrome inspection was blocked by missing <code>DevToolsActivePort</code>; manual walkthrough across desktop/tablet/mobile is recommended.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>10. Three Meaningful Round 3 Improvements</h2>
+    <p style="font-size:8.6pt; color:var(--muted); margin-bottom:8px;"><em>Proposed future improvements — none of the items below are currently implemented.</em></p>
+    <div class="card" style="margin-bottom:10px;">
+      <span class="badge badge--teal">Improvement 1 · Reliability</span>
+      <h3>Automatic Provider Failover with Transparent Attribution</h3>
+      <p><strong>Problem:</strong> Temporary Gemini <code>503</code> spikes block analysis when only one provider is configured.</p>
+      <p><strong>Solution &amp; Benefit:</strong> Optional secondary provider fallback in <code>aiService.js</code> on transient <code>503</code>/<code>429</code>/timeout errors only, with a badge disclosing which provider/model generated the brief. Keeps freelancers productive during outages without hiding AI provenance.</p>
+    </div>
+    <div class="card" style="margin-bottom:10px;">
+      <span class="badge badge--teal">Improvement 2 · Evidence UX</span>
+      <h3>Interactive Inline Evidence Highlighting in Original Request</h3>
+      <p><strong>Problem:</strong> Users currently read quotes inside requirement cards and manually scan back to locate their surrounding context.</p>
+      <p><strong>Solution &amp; Benefit:</strong> Add a read-only annotated source view highlighting verified quote spans inline (green for Confirmed, amber for Unclear) with click-to-focus linking using safe React text nodes (no raw HTML injection).</p>
+    </div>
+    <div class="card">
+      <span class="badge badge--teal">Improvement 3 · Client Workflow</span>
+      <h3>One-Click Client Clarification Pack Export (<code>.md</code> / Print PDF)</h3>
+      <p><strong>Problem:</strong> Brief, checklist, and questions are copied separately, leaving manual formatting work before emailing a client.</p>
+      <p><strong>Solution &amp; Benefit:</strong> Pure client-side formatter generating a single downloadable Markdown or print-styled PDF combining confirmed scope, <code>"To be confirmed"</code> gaps, deliverables, and prioritised questions — zero backend storage needed.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>11. Conclusion</h2>
+    <p>BriefReady delivers a focused, maintainable, evidence-first architecture that genuinely prioritizes trust over guesswork. Strict Zod v4 validation, programmatic quote verification, untrusted-input isolation, rate limiting, local persistence, and 36 passing automated offline tests provide a solid local engineering foundation. GitHub publication and public deployment remain pending, and live AI verification remains pending due to upstream Gemini availability issues observed during testing.</p>
+  </div>
+
+  <div class="section">
+    <h2>12. Final Submission Checklist</h2>
+    <table>
+      <tr><th style="width:42%;">Submission Item</th><th style="width:20%;">Status</th><th style="width:38%;">Location / Notes</th></tr>
+      <tr><td>Updated Final Submission PDF</td><td><span class="badge badge--green">Ready</span></td><td><code>submission/BriefReady_Round2_Submission.pdf</code></td></tr>
+      <tr><td>Completed Features List</td><td><span class="badge badge--green">Ready</span></td><td><code>submission/completed-features.md</code></td></tr>
+      <tr><td>Technology &amp; Implementation Details</td><td><span class="badge badge--green">Ready</span></td><td><code>submission/technology-and-implementation.md</code></td></tr>
+      <tr><td>Changes from Original Plan</td><td><span class="badge badge--green">Ready</span></td><td><code>submission/changes-from-round-1.md</code></td></tr>
+      <tr><td>Three Round 3 Improvements</td><td><span class="badge badge--green">Ready</span></td><td><code>submission/round-3-improvements.md</code></td></tr>
+      <tr><td>GitHub Source Repository URL</td><td><span class="badge badge--amber">Pending</span></td><td>Awaiting user approval to commit &amp; push (55 files ready)</td></tr>
+      <tr><td>Working Public Application URL</td><td><span class="badge badge--amber">Pending</span></td><td>Recommended: Vercel (frontend) + Render (backend)</td></tr>
+      <tr><td>Verified Live AI Analysis Run</td><td><span class="badge badge--amber">Pending</span></td><td>Blocked by upstream Gemini <code>503</code> during testing</td></tr>
+    </table>
+  </div>
+
+  <div class="footer-note">
+    BriefReady · Code of Duty – Round 2 · Team CodeStrom · Nitin Saini (Solo Project) · No secrets, unverified metrics, or fabricated screenshots included.
+  </div>
+
+</body>
+</html>
