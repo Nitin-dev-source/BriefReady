@@ -1,7 +1,7 @@
 /**
  * Illustrative UI Preview Data — NOT AI Generated.
  * Used solely when the user explicitly clicks "Load Illustrative Example"
- * so reviewers can explore the Stage 2 interface before AI integration.
+ * so reviewers can preview the full BriefReady workspace layout without running a live AI request.
  */
 export const ILLUSTRATIVE_REQUEST = `Hi! We need a fresh website for our local bakery chain (3 shops in Jaipur) ASAP. Customers should be able to see our menu and order cakes online, maybe with same-day delivery? We already have a logo and Instagram photos. Also make it super modern, fast, and easy for our staff to update prices whenever we change them. Budget isn't huge, let's talk about it once you send a plan.`;
 

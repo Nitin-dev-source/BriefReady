@@ -59,7 +59,7 @@ export default function DeliverablesChecklist({
               </svg>
             }
             title="No deliverables generated yet"
-            description="Deliverables will appear here once client request analysis is connected. You can load the illustrative example to test checklist interactions."
+            description="Paste a client request above and click Analyse Request to generate project deliverables. You can also load the illustrative example to preview checklist interactions."
             action={
               <button
                 type="button"

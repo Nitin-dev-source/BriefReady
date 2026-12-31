@@ -101,7 +101,11 @@ async function callGemini(config, wrappedInput) {
         );
       }
       if (err instanceof TypeError) {
-        console.error('[AI Service - Gemini Network Error]', err.message);
+        console.error(
+          '[AI Service - Gemini Network Error]',
+          err.message,
+          err.cause?.code || ''
+        );
         throw createHttpError(
           'Unable to reach the AI service right now. Please check your connection and try again.',
           503
@@ -183,7 +187,11 @@ async function callOpenAI(config, wrappedInput) {
         );
       }
       if (err instanceof TypeError) {
-        console.error('[AI Service - OpenAI Network Error]', err.message);
+        console.error(
+          '[AI Service - OpenAI Network Error]',
+          err.message,
+          err.cause?.code || ''
+        );
         throw createHttpError(
           'Unable to reach the AI service right now. Please check your connection and try again.',
           503
